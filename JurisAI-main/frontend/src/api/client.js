@@ -1,7 +1,10 @@
 import axios from "axios";
 
 const BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api";
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV
+    ? "http://127.0.0.1:8000/api"
+    : "https://jurisai-4hxw.onrender.com/api");
 
 export const TOKEN_KEY = "jurisai_access";
 export const REFRESH_KEY = "jurisai_refresh";
@@ -15,12 +18,14 @@ let demoMode = false;
 export function isDemoMode() {
   return demoMode;
 }
+
 export function setDemoMode(value) {
   if (demoMode !== value) {
     demoMode = value;
     demoListeners.forEach((fn) => fn(value));
   }
 }
+
 export function onDemoModeChange(fn) {
   demoListeners.add(fn);
   return () => demoListeners.delete(fn);
