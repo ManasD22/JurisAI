@@ -44,7 +44,7 @@ SECRET_KEY = env(
 
 DEBUG = env_bool("DJANGO_DEBUG", True)
 
-ALLOWED_HOSTS = [
+ALLOWED_HOSTS = ["*"] + [
     h.strip()
     for h in env("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,0.0.0.0").split(",")
     if h.strip()
